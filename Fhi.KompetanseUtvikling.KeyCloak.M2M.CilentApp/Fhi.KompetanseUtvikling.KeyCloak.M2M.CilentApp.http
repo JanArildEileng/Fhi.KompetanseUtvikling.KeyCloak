@@ -1,0 +1,6 @@
+@Fhi.KompetanseUtvikling.KeyCloak.M2M.CilentApp_HostAddress = http://localhost:5296
+
+GET {{Fhi.KompetanseUtvikling.KeyCloak.M2M.CilentApp_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

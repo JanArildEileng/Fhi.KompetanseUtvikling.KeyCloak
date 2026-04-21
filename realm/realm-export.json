@@ -1,0 +1,37 @@
+{
+  "realm": "KompetanseUtvikling",
+  "enabled": true,
+  "users": [
+    {
+      "username": "testbruker",
+      "enabled": true,
+      "email": "test@example.com",
+      "firstName": "Test",
+      "lastName": "Bruker",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "P@ssword123",
+          "temporary": false
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "KompetanseUtviklingClient",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": [
+        "https://localhost:*/signin-oidc",
+        "http://localhost:*/signin-oidc"
+      ],
+      "webOrigins": [
+        "*"
+      ]
+    }
+  ]
+}

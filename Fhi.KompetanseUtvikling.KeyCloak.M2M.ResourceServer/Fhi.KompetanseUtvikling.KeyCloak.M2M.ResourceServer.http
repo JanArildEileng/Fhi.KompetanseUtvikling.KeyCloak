@@ -1,0 +1,6 @@
+@Fhi.KompetanseUtvikling.KeyCloak.M2M.ResourceServer_HostAddress = http://localhost:5066
+
+GET {{Fhi.KompetanseUtvikling.KeyCloak.M2M.ResourceServer_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
