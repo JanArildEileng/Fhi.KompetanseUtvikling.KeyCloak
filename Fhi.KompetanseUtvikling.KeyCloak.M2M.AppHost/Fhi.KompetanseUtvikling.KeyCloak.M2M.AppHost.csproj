@@ -1,0 +1,20 @@
+﻿<Project Sdk="Aspire.AppHost.Sdk/13.1.0">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>ce7d947f-bb60-4baa-8e75-b80175ce207f</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Fhi.KompetanseUtvikling.KeyCloak.M2M.CilentApp\KeyCloak.M2M.ClientApp.csproj" />
+    <ProjectReference Include="..\Fhi.KompetanseUtvikling.KeyCloak.M2M.ResourceServer\KeyCloak.M2M.ResourceServer.csproj" />
+    <ProjectReference Include="..\Fhi.KompetanseUtvikling.KeyCloak.OAuth2.SecureApi\KeyCloak.SecureApi.csproj" />
+    <ProjectReference Include="..\Fhi.KompetanseUtvikling.SecureApiClient\KeyCloak.SwaggerClient.csproj" />
+    <ProjectReference Include="..\KeyCloak.BlazorApp\KeyCloak.BlazorApp.csproj" />
+    <ProjectReference Include="..\KeyCloak.OpenIdConnentClient\KeyCloak.OpenIdConnentClient.csproj" />
+  </ItemGroup>
+
+</Project>

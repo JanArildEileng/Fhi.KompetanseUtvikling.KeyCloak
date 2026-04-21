@@ -1,0 +1,6 @@
+@Fhi.KompetanseUtvikling.SecureApiClient_HostAddress = http://localhost:5298
+
+GET {{Fhi.KompetanseUtvikling.SecureApiClient_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
