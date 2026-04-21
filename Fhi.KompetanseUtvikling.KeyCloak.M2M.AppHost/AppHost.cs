@@ -7,6 +7,7 @@ var keycloakImportPath = @"C:\KompetanseUtvikling\Fhi.KompetanseUtvikling.KeyClo
 var keycloak = builder.AddContainer("keycloak", "quay.io/keycloak/keycloak", "latest")
     .WithHttpEndpoint(targetPort: 8080, name: "http") // Aspire velger en tilfeldig ledig port på hosten    
     .WithBindMount(keycloakImportPath, "/opt/keycloak/data/import", isReadOnly: true)
+    .WithLifetime(ContainerLifetime.Persistent)
      .WithArgs("start-dev", "--import-realm")    
     // .WithArgs("start-dev")      
      .WithEnvironment("KC_BOOTSTRAP_ADMIN_USERNAME", "admin")
@@ -15,9 +16,15 @@ var keycloak = builder.AddContainer("keycloak", "quay.io/keycloak/keycloak", "la
 
 
 
-var resourceserverApi=builder.AddProject<Projects.Fhi_KompetanseUtvikling_KeyCloak_M2M_ResourceServer>("fhi-kompetanseutvikling-keycloak-m2m-resourceserver");
+var resourceserverApi = builder.AddProject<Projects.Fhi_KompetanseUtvikling_KeyCloak_M2M_ResourceServer>("fhi-kompetanseutvikling-keycloak-m2m-resourceserver")
+     .WithEnvironment("OAUTH2SERVER_URL", keycloak.GetEndpoint("http"));
+
+Console.WriteLine("OAUTH2SERVER_URL:" + keycloak.GetEndpoint("http"));
+
 
 builder.AddProject<Projects.Fhi_KompetanseUtvikling_KeyCloak_M2M_CilentApp>("fhi-kompetanseutvikling-keycloak-m2m-cilentapp")
-     .WithEnvironment("RESOURCE_URL", resourceserverApi.GetEndpoint("https"));
+     .WithEnvironment("RESOURCE_URL", resourceserverApi.GetEndpoint("https"))
+     .WithEnvironment("OAUTH2SERVER_URL", keycloak.GetEndpoint("http"));
+
 
 builder.Build().Run();

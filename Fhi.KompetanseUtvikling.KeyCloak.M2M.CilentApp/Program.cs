@@ -15,15 +15,18 @@ Log.Logger = new LoggerConfiguration()
  //   .Enrich.WithComputed("SourceContextName", "Substring(SourceContext, LastIndexOf(SourceContext, '.') + 1)")
     .CreateLogger();
 
+Log.Information("OAUTH2SERVER_URL: " +Configuration["OAUTH2SERVER_URL"]);
+Log.Information("RESOURCE_URL: " + Configuration["RESOURCE_URL"]);
 
+
+builder.Logging.ClearProviders();
+builder.Host.UseSerilog();
 
 
 builder.AddServiceDefaults();
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
 builder.Services.AddOpenApi();
 
 builder.Services.AddSwaggerGen(options =>
@@ -31,6 +34,7 @@ builder.Services.AddSwaggerGen(options =>
     options.SwaggerDoc("v1", new() { Title = "M2M Client App", Version = "v1" });
 });
 
+//Fhi.KompetanseUtvikling.KeyCloak.M2M.RefitClientLib
 builder.Services.AddResourceClient(builder.Configuration);
 
 var app = builder.Build();

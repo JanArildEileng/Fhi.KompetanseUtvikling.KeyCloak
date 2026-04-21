@@ -1,11 +1,9 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Refit;
 using System.Net.Http.Json;
-using System.Text.Json;
 
 namespace Fhi.KompetanseUtvikling.KeyCloak.M2M.RefitClientLib
 {
-   
      public class ResourceClient
     {
         private readonly IResourceApi resourceApi;

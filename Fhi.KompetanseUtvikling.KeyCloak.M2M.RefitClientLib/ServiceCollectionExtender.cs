@@ -1,9 +1,6 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Refit;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Fhi.KompetanseUtvikling.KeyCloak.M2M.RefitClientLib
 {
@@ -12,22 +9,18 @@ namespace Fhi.KompetanseUtvikling.KeyCloak.M2M.RefitClientLib
 
         public static IServiceCollection AddResourceClient(this IServiceCollection services, IConfiguration configuration)
         {
-
-            // var connectHkrHelseBasis = configuration["ConnectionStrings:InnsynLogg"];
+            services.AddTransient<ClientCredentialsFlowAuthHeaderHandler>();
             var resourceApiUrl = configuration["RESOURCE_URL"];
 
             services.AddRefitClient<IResourceApi>()
             .ConfigureHttpClient(c =>
             {
                 c.BaseAddress = new Uri(resourceApiUrl);
-            });
-
-
+            })
+            .AddHttpMessageHandler<ClientCredentialsFlowAuthHeaderHandler>();
 
             services.AddSingleton<ResourceClient>();
-
             return services;
-
         }
     }
 }

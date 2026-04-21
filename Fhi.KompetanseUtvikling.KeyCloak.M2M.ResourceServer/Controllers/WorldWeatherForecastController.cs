@@ -1,10 +1,13 @@
 using Fhi.KompetanseUtvikling.KeyCloak.M2M.RefitClientLib;
 using Microsoft.AspNetCore.Mvc;
+using Refit;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Fhi.KompetanseUtvikling.KeyCloak.M2M.ResourceServer.Controllers;
 
 [ApiController]
 [Route("[controller]")]
+
 public class WorldWeatherForecastController : ControllerBase
 {
     private static readonly string[] Summaries =
@@ -18,6 +21,7 @@ public class WorldWeatherForecastController : ControllerBase
     ];
 
 
+    [Microsoft.AspNetCore.Authorization.Authorize("M2MPolicy")]
     [HttpGet(Name = "GetWeatherForecast")]
     public IEnumerable<WeatherForecast> Get()
     {
