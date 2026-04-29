@@ -1,0 +1,9 @@
+@Fhi.KompetanseUtvikling.KeyCloak.OAuth2.SecureApi_HostAddress = http://localhost:5135
+
+GET {{Fhi.KompetanseUtvikling.KeyCloak.OAuth2.SecureApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+GET {{Fhi.KompetanseUtvikling.KeyCloak.OAuth2.SecureApi_HostAddress}}/weatherforecast/
+http://localhost:<PORT>/realms/KompetanseUtvikling/.well-known/openid-configuration

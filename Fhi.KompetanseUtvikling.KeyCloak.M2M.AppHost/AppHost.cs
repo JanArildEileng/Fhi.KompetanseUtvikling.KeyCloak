@@ -27,4 +27,12 @@ builder.AddProject<Projects.Fhi_KompetanseUtvikling_KeyCloak_M2M_CilentApp>("fhi
      .WithEnvironment("OAUTH2SERVER_URL", keycloak.GetEndpoint("http"));
 
 
+var secureApi =builder.AddProject<Projects.KeyCloak_SecureApi>("KeyCloak-SecureApi")
+      .WithEnvironment("OAUTH2SERVER_URL", keycloak.GetEndpoint("http"));
+
+
+builder.AddProject<Projects.KeyCloak_SecureApiClient>("KeyCloak-SecureApiClient")
+     .WithEnvironment("SECUREAPI_URL", secureApi.GetEndpoint("https"));
+
+
 builder.Build().Run();
