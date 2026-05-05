@@ -3,6 +3,9 @@
     <Project Path="Fhi.KompetanseUtvikling.KeyCloak.M2M.AppHost/Fhi.KompetanseUtvikling.KeyCloak.M2M.AppHost.csproj" />
     <Project Path="Fhi.KompetanseUtvikling.KeyCloak.M2M.ServiceDefaults/Fhi.KompetanseUtvikling.KeyCloak.M2M.ServiceDefaults.csproj" />
   </Folder>
+  <Folder Name="/Authorize/">
+    <Project Path="Fhi.KompetanseUtvikling.AuthLib/Fhi.KompetanseUtvikling.AuthLib.csproj" Id="27cc3c21-0bfa-4c57-b993-1c8dafb13363" />
+  </Folder>
   <Folder Name="/Refit/">
     <Project Path="Fhi.KompetanseUtvikling.KeyCloak.M2M.RefitClientLib/Fhi.KompetanseUtvikling.KeyCloak.M2M.RefitClientLib.csproj" Id="312feda5-3e9d-419a-8f37-fdc71735895e" />
     <Project Path="Fhi.KompetanseUtvikling.RefitSecureApiClientLib/Fhi.KompetanseUtvikling.RefitSecureApiClientLib.csproj" Id="fbe4fd93-2d42-447a-9e54-930291a56fc5" />

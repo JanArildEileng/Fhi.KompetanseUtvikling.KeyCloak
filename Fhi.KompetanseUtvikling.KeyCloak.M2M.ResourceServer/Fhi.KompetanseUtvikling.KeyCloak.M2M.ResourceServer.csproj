@@ -22,6 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Fhi.KompetanseUtvikling.AuthLib\Fhi.KompetanseUtvikling.AuthLib.csproj" />
     <ProjectReference Include="..\Fhi.KompetanseUtvikling.KeyCloak.M2M.RefitClientLib\Fhi.KompetanseUtvikling.KeyCloak.M2M.RefitClientLib.csproj" />
     <ProjectReference Include="..\Fhi.KompetanseUtvikling.KeyCloak.M2M.ServiceDefaults\Fhi.KompetanseUtvikling.KeyCloak.M2M.ServiceDefaults.csproj" />
   </ItemGroup>

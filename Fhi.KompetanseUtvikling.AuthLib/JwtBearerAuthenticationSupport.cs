@@ -1,12 +1,14 @@
 ﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Serilog;
 
-namespace Fhi.KompetanseUtvikling.KeyCloak.M2M.ResourceServer
+namespace Fhi.KompetanseUtvikling.AuthLib
 {
-    public static class OAuth2M2MServerSupport
+    public static class JwtBearerAuthenticationSupport
     {
-        public static IServiceCollection AddOAuth2M2MServerSupport(this IServiceCollection services, IConfiguration configuration)
+        public static IServiceCollection AddJwtBearerAuthenticationSupport(this IServiceCollection services, IConfiguration configuration)
         {
             AddAuthentication(services, configuration);
             AddAuthorization(services, configuration);
@@ -16,8 +18,8 @@ namespace Fhi.KompetanseUtvikling.KeyCloak.M2M.ResourceServer
         private static void AddAuthentication(IServiceCollection services, IConfiguration configuration)
         {
 
-           var authority = configuration["OAuth2M2MServerSupport:Authority"]!;
-           var audience = configuration["OAuth2M2MServerSupport:Audience"]!;
+           var authority = configuration["JwtBearerAuthenticationSupport:Authority"]!;
+           var audience = configuration["JwtBearerAuthenticationSupport:Audience"]!;
 
            services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
           .AddJwtBearer(options =>
@@ -68,7 +70,7 @@ namespace Fhi.KompetanseUtvikling.KeyCloak.M2M.ResourceServer
 
         private static void AddAuthorization(IServiceCollection services, IConfiguration configuration)
         {
-            var scope = configuration["OAuth2M2MServerSupport:Scope"]!;
+            var scope = configuration["JwtBearerAuthenticationSupport:Scope"]!;
 
             services.AddAuthorization(options =>
             {
