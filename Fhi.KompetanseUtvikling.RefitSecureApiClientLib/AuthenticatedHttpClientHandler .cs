@@ -1,9 +1,5 @@
-﻿using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
+﻿using Microsoft.AspNetCore.Http;
 using System.Net.Http.Headers;
-using System.Text;
 
 namespace Fhi.KompetanseUtvikling.RefitSecureApiClientLib
 {
@@ -22,11 +18,6 @@ namespace Fhi.KompetanseUtvikling.RefitSecureApiClientLib
         {
             //legg til JWT token (fra Keycloak SwaggerUI Authorization) i Authorization header for alle utgående HTTP requests fra Refit-klienten
 
-            /*
-        var token = await _httpContextAccessor.HttpContext
-            .GetTokenAsync("access_token");
-            */
-
             var authHeader = _httpContextAccessor.HttpContext
                 .Request.Headers["Authorization"]
                 .ToString();
@@ -34,7 +25,6 @@ namespace Fhi.KompetanseUtvikling.RefitSecureApiClientLib
             var token = authHeader.StartsWith("Bearer ")
                 ? authHeader.Substring("Bearer ".Length)
                 : null;
-
 
             request.Headers.Authorization =
                 new AuthenticationHeaderValue("Bearer", token);
