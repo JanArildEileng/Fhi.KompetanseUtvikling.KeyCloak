@@ -38,4 +38,8 @@ builder.AddProject<Projects.KeyCloak_SwaggerClient>("KeyCloak-SwaggerClient")
 
 
 
+builder.AddProject<Projects.KeyCloak_OpenIdConnentClient>("keycloak-openidconnentclient")
+   .WithEnvironment("OAUTH2SERVER_URL", keycloak.GetEndpoint("http"));
+
+
 builder.Build().Run();

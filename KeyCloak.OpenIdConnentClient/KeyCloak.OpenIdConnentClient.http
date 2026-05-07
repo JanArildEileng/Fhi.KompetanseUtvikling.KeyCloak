@@ -1,0 +1,6 @@
+@KeyCloak.OpenIdConnentClient_HostAddress = http://localhost:5009
+
+GET {{KeyCloak.OpenIdConnentClient_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

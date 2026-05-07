@@ -13,6 +13,7 @@
     <ProjectReference Include="..\Fhi.KompetanseUtvikling.KeyCloak.M2M.ResourceServer\Fhi.KompetanseUtvikling.KeyCloak.M2M.ResourceServer.csproj" />
     <ProjectReference Include="..\Fhi.KompetanseUtvikling.KeyCloak.OAuth2.SecureApi\KeyCloak.SecureApi.csproj" />
     <ProjectReference Include="..\Fhi.KompetanseUtvikling.SecureApiClient\KeyCloak.SwaggerClient.csproj" />
+    <ProjectReference Include="..\KeyCloak.OpenIdConnentClient\KeyCloak.OpenIdConnentClient.csproj" />
   </ItemGroup>
 
 </Project>
