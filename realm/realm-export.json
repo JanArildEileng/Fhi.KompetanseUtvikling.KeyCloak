@@ -303,6 +303,7 @@
         }
       ],
       "SecureApiClient": [],
+      "SwaggerClient": [],
       "security-admin-console": [],
       "admin-cli": [],
       "KompetanseUtviklingResourceServer": [],
@@ -504,7 +505,7 @@
       "id": "2657c854-25f2-4fa4-ba36-435fea1257c7",
       "clientId": "KeyCloak-SecureApi",
       "name": "KeyCloak-SecureApi",
-      "description": "",
+      "description": "(server) - KeyCloak.SecureApi",
       "rootUrl": "",
       "adminUrl": "",
       "baseUrl": "",
@@ -564,8 +565,8 @@
     {
       "id": "c173c383-30c2-4c43-b3f1-050299d2b53d",
       "clientId": "KompetanseUtviklingClient",
-      "name": "",
-      "description": "",
+      "name": "M2M Client",
+      "description": "ClientCredentialsFlow - confidential access (M2M.ClientApp)",
       "rootUrl": "",
       "adminUrl": "",
       "baseUrl": "",
@@ -646,8 +647,8 @@
     {
       "id": "af32ed88-fea4-4eea-97c5-20e42cf80f26",
       "clientId": "KompetanseUtviklingResourceServer",
-      "name": "KompetanseUtviklingResourceServer",
-      "description": "KompetanseUtvikling ResourceServer",
+      "name": "M2M Server",
+      "description": "(server) KompetanseUtvikling ResourceServer",
       "rootUrl": "",
       "adminUrl": "",
       "baseUrl": "",
@@ -709,7 +710,7 @@
       "id": "bf7a71dc-7896-4898-b85a-02d06de6b574",
       "clientId": "SecureApiClient",
       "name": "SecureApiClient",
-      "description": "",
+      "description": "public access- Swagger Client fra KeyCloak.SecureApi",
       "rootUrl": "",
       "adminUrl": "",
       "baseUrl": "",
@@ -765,6 +766,84 @@
         {
           "id": "3655685a-1409-4668-a2b3-d1f05bd3cdb2",
           "name": "KeyCloak-SecureApi-Mapper",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "KeyCloak-SecureApi",
+            "id.token.claim": "false",
+            "lightweight.claim": "false",
+            "access.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        }
+      ],
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "secret-api-scope",
+        "profile",
+        "roles",
+        "basic",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "organization",
+        "offline_access",
+        "microprofile-jwt"
+      ]
+    },
+    {
+      "id": "b54f9228-121b-445f-bab0-ec3ae29f1757",
+      "clientId": "SwaggerClient",
+      "name": "SwaggerClient",
+      "description": "public access- KeyCloak.SwaggerClient",
+      "rootUrl": "",
+      "adminUrl": "",
+      "baseUrl": "",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "redirectUris": [
+        "https://localhost:7184/oauth2-redirect.html"
+      ],
+      "webOrigins": [
+        "*"
+      ],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "publicClient": true,
+      "frontchannelLogout": true,
+      "protocol": "openid-connect",
+      "attributes": {
+        "realm_client": "false",
+        "logout.confirmation.enabled": "false",
+        "oidc.ciba.grant.enabled": "false",
+        "backchannel.logout.session.required": "true",
+        "standard.token.exchange.enabled": "false",
+        "oauth2.jwt.authorization.grant.enabled": "false",
+        "frontchannel.logout.session.required": "true",
+        "oauth2.device.authorization.grant.enabled": "false",
+        "display.on.consent.screen": "false",
+        "pkce.code.challenge.method": "S256",
+        "backchannel.logout.revoke.offline.tokens": "false",
+        "dpop.bound.access.tokens": "false"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": true,
+      "nodeReRegistrationTimeout": -1,
+      "protocolMappers": [
+        {
+          "id": "2128f523-4387-4a97-a8f3-d7a0605a5015",
+          "name": "SwaggerClient",
           "protocol": "openid-connect",
           "protocolMapper": "oidc-audience-mapper",
           "consentRequired": false,

@@ -1,10 +1,14 @@
 ﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.DataProtection;
+using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using Serilog;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.AspNetCore.Builder;
 
-namespace KeyCloak.SecureApi
+
+namespace Fhi.KompetanseUtvikling.AuthLib
 {
     public static class SwaggerGenOAuth2Support
     {
@@ -15,16 +19,16 @@ namespace KeyCloak.SecureApi
 
             var keycloakConfig = configuration.GetSection("Keycloak");
             var oauth2ServerUrl = configuration["OAUTH2SERVER_URL"];
-
-
+            var swaggerConfig = configuration.GetSection("Swagger");
             
+
             Log.Information("Authority: " +oauth2ServerUrl+keycloakConfig["Authority"]);
             Log.Information("Audience: " +keycloakConfig["Audience"]);
 
 
             services.AddSwaggerGen(options =>
             {
-                options.SwaggerDoc("v1", new() { Title = "OAuth2 Secure Api", Version = "v1" });
+                options.SwaggerDoc("v1", new() { Title =swaggerConfig["Title"], Version = "v1" });
             });
 
 
@@ -56,7 +60,7 @@ namespace KeyCloak.SecureApi
                  c.AddSecurityRequirement(doc => new OpenApiSecurityRequirement
                  {
                      {
-                         new OpenApiSecuritySchemeReference("keycloak", doc),
+                         new OpenApiSecuritySchemeReference("keycloak",doc),
                          []
                      }
                  });

@@ -7,4 +7,9 @@ public interface ISecureApi
     [Get("/SecureWeatherForecast")]
     Task<HttpResponseMessage> GetWeatherForecast();
 
+
+    [Get("/Claims")]
+    Task<HttpResponseMessage> GetClaims();
+
+
 }

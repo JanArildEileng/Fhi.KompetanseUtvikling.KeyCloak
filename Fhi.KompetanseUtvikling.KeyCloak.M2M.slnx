@@ -16,5 +16,5 @@
   <Project Path="Fhi.KompetanseUtvikling.KeyCloak.M2M.CilentApp/Fhi.KompetanseUtvikling.KeyCloak.M2M.CilentApp.csproj" />
   <Project Path="Fhi.KompetanseUtvikling.KeyCloak.M2M.ResourceServer/Fhi.KompetanseUtvikling.KeyCloak.M2M.ResourceServer.csproj" />
   <Project Path="Fhi.KompetanseUtvikling.KeyCloak.OAuth2.SecureApi/KeyCloak.SecureApi.csproj" />
-  <Project Path="Fhi.KompetanseUtvikling.SecureApiClient/KeyCloak.SecureApiClient.csproj" />
+  <Project Path="Fhi.KompetanseUtvikling.SecureApiClient/KeyCloak.SwaggerClient.csproj" />
 </Solution>

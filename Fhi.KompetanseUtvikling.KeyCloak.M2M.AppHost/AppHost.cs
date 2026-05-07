@@ -8,8 +8,8 @@ var keycloak = builder.AddContainer("keycloak", "quay.io/keycloak/keycloak", "la
     .WithHttpEndpoint(targetPort: 8080, name: "http") // Aspire velger en tilfeldig ledig port på hosten    
     .WithBindMount(keycloakImportPath, "/opt/keycloak/data/import", isReadOnly: true)
     .WithLifetime(ContainerLifetime.Persistent)
-     .WithArgs("start-dev", "--import-realm")    
-    // .WithArgs("start-dev")      
+     .WithArgs("start-dev", "--import-realm")
+     // .WithArgs("start-dev")      
      .WithEnvironment("KC_BOOTSTRAP_ADMIN_USERNAME", "admin")
     .WithEnvironment("KC_BOOTSTRAP_ADMIN_PASSWORD", "admin");
 
@@ -17,7 +17,8 @@ var keycloak = builder.AddContainer("keycloak", "quay.io/keycloak/keycloak", "la
 
 
 var resourceserverApi = builder.AddProject<Projects.Fhi_KompetanseUtvikling_KeyCloak_M2M_ResourceServer>("fhi-kompetanseutvikling-keycloak-m2m-resourceserver")
-     .WithEnvironment("OAUTH2SERVER_URL", keycloak.GetEndpoint("http"));
+     .WithEnvironment("OAUTH2SERVER_URL", keycloak.GetEndpoint("http"))
+    .WaitFor(keycloak);
 
 Console.WriteLine("OAUTH2SERVER_URL:" + keycloak.GetEndpoint("http"));
 
@@ -31,8 +32,10 @@ var secureApi =builder.AddProject<Projects.KeyCloak_SecureApi>("KeyCloak-SecureA
       .WithEnvironment("OAUTH2SERVER_URL", keycloak.GetEndpoint("http"));
 
 
-builder.AddProject<Projects.KeyCloak_SecureApiClient>("KeyCloak-SecureApiClient")
-     .WithEnvironment("SECUREAPI_URL", secureApi.GetEndpoint("https"));
+builder.AddProject<Projects.KeyCloak_SwaggerClient>("KeyCloak-SwaggerClient")
+     .WithEnvironment("SECUREAPI_URL", secureApi.GetEndpoint("https"))
+     .WithEnvironment("OAUTH2SERVER_URL", keycloak.GetEndpoint("http"));
+
 
 
 builder.Build().Run();
