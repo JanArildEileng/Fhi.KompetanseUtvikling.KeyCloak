@@ -3,7 +3,7 @@ using System.Net.Http.Headers;
 using Microsoft.AspNetCore.Authentication;
 
 
-namespace Fhi.KompetanseUtvikling.RefitSecureApiClientLib
+namespace Fhi.KompetanseUtvikling.AuthLib
 {
     public class AuthenticatedHttpClientHandler : DelegatingHandler
     {
