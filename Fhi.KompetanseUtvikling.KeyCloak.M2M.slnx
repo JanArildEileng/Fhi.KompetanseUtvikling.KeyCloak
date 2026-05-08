@@ -17,5 +17,6 @@
   <Project Path="Fhi.KompetanseUtvikling.KeyCloak.M2M.ResourceServer/Fhi.KompetanseUtvikling.KeyCloak.M2M.ResourceServer.csproj" />
   <Project Path="Fhi.KompetanseUtvikling.KeyCloak.OAuth2.SecureApi/KeyCloak.SecureApi.csproj" />
   <Project Path="Fhi.KompetanseUtvikling.SecureApiClient/KeyCloak.SwaggerClient.csproj" />
+  <Project Path="KeyCloak.BlazorApp/KeyCloak.BlazorApp.csproj" />
   <Project Path="KeyCloak.OpenIdConnentClient/KeyCloak.OpenIdConnentClient.csproj" />
 </Solution>

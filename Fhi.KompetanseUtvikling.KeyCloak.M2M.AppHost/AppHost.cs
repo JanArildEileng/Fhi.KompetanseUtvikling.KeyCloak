@@ -42,4 +42,9 @@ builder.AddProject<Projects.KeyCloak_OpenIdConnentClient>("keycloak-openidconnen
    .WithEnvironment("OAUTH2SERVER_URL", keycloak.GetEndpoint("http"));
 
 
+builder.AddProject<Projects.KeyCloak_BlazorApp>("keycloak-blazorapp")
+         .WithEnvironment("SECUREAPI_URL", secureApi.GetEndpoint("https"))
+         .WithEnvironment("OAUTH2SERVER_URL", keycloak.GetEndpoint("http"));
+
+
 builder.Build().Run();

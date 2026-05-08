@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using System.Net.Http.Headers;
+using Microsoft.AspNetCore.Authentication;
+
 
 namespace Fhi.KompetanseUtvikling.RefitSecureApiClientLib
 {
@@ -15,16 +17,32 @@ namespace Fhi.KompetanseUtvikling.RefitSecureApiClientLib
         protected override async Task<HttpResponseMessage> SendAsync(
             HttpRequestMessage request,
             CancellationToken cancellationToken)
-        {
-            //legg til JWT token (fra Keycloak SwaggerUI Authorization) i Authorization header for alle utgående HTTP requests fra Refit-klienten
+          {
+            //enten hentes token direkte fra HttpContext (hvis det er lagret der av OpenIdConnect middleware) eller så hentes token fra Authorization header i innkommende request
 
-            var authHeader = _httpContextAccessor.HttpContext
-                .Request.Headers["Authorization"]
-                .ToString();
+            var token = (string?)null;
+            try
+            {
+                   token = await _httpContextAccessor.HttpContext
+                  .GetTokenAsync("access_token");
+            }
+            catch (Exception)
+            {
+            }
+         
 
-            var token = authHeader.StartsWith("Bearer ")
+            if (token==null)
+            {
+                var authHeader = _httpContextAccessor.HttpContext
+                    .Request.Headers["Authorization"]
+                    .ToString();
+
+                token = authHeader.StartsWith("Bearer ")
                 ? authHeader.Substring("Bearer ".Length)
                 : null;
+            }
+
+            //legg til JWT token i Authorization header for alle utgående HTTP requests fra Refit-klienten
 
             request.Headers.Authorization =
                 new AuthenticationHeaderValue("Bearer", token);

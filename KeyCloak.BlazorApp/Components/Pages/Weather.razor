@@ -1,0 +1,76 @@
+﻿@page "/weather"
+@using Fhi.KompetanseUtvikling.RefitSecureApiClientLib
+@attribute [StreamRendering]
+
+
+@inject SecureWeatherClient secureWeatherClient
+
+<PageTitle>Weather</PageTitle>
+
+<h1>Weather</h1>
+
+<p>This component demonstrates showing data.</p>
+
+@if (forecasts == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Location</th>
+                <th>Date</th>
+                <th aria-label="Temperature in Celsius">Temp. (C)</th>
+                <th aria-label="Temperature in Fahrenheit">Temp. (F)</th>
+                <th>Summary</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var forecast in forecasts)
+            {
+                <tr>
+                    <td>@forecast.Location</td>
+                    <td>@forecast.Date.ToShortDateString()</td>
+                    <td>@forecast.TemperatureC</td>
+                    <td>@forecast.TemperatureF</td>
+                    <td>@forecast.Summary</td>
+
+
+                </tr>
+            }
+        </tbody>
+    </table>
+
+  
+}
+<p>@errorMessage</p>
+
+
+
+
+@code {
+    private WeatherForecast[]? forecasts;
+    private String? errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Simulate asynchronous loading to demonstrate streaming rendering
+        await Task.Delay(500);
+
+        try
+        {
+            forecasts = (await secureWeatherClient.GetWeatherForecast()).ToArray();
+
+        }
+        catch (Exception)
+        {
+            errorMessage = "mangler authentification";
+        }
+
+        
+    }
+
+  
+}
