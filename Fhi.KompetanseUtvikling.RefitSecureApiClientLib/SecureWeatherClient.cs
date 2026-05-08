@@ -2,7 +2,7 @@
 using Refit;
 using System.Net.Http.Json;
 
-namespace Fhi.KompetanseUtvikling.RefitSecureApiClientLib
+namespace SecureApi.RefitClientLib
 {
      public class SecureWeatherClient
     {

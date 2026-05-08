@@ -1,5 +1,5 @@
 using Fhi.KompetanseUtvikling.AuthLib;
-using Fhi.KompetanseUtvikling.RefitSecureApiClientLib;
+using SecureApi.RefitClientLib;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);

@@ -1,9 +1,9 @@
-using Fhi.KompetanseUtvikling.KeyCloak.M2M.RefitClientLib;
 using Microsoft.AspNetCore.Mvc;
 using Refit;
 using Microsoft.AspNetCore.Authorization;
+using ResourceServer.RefitClientLib;
 
-namespace Fhi.KompetanseUtvikling.KeyCloak.M2M.ResourceServer.Controllers;
+namespace KeyCloak.M2M.ResourceServer.Controllers;
 
 [ApiController]
 [Route("[controller]")]

@@ -9,8 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Fhi.KompetanseUtvikling.KeyCloak.M2M.CilentApp\Fhi.KompetanseUtvikling.KeyCloak.M2M.CilentApp.csproj" />
-    <ProjectReference Include="..\Fhi.KompetanseUtvikling.KeyCloak.M2M.ResourceServer\Fhi.KompetanseUtvikling.KeyCloak.M2M.ResourceServer.csproj" />
+    <ProjectReference Include="..\Fhi.KompetanseUtvikling.KeyCloak.M2M.CilentApp\KeyCloak.M2M.ClientApp.csproj" />
+    <ProjectReference Include="..\Fhi.KompetanseUtvikling.KeyCloak.M2M.ResourceServer\KeyCloak.M2M.ResourceServer.csproj" />
     <ProjectReference Include="..\Fhi.KompetanseUtvikling.KeyCloak.OAuth2.SecureApi\KeyCloak.SecureApi.csproj" />
     <ProjectReference Include="..\Fhi.KompetanseUtvikling.SecureApiClient\KeyCloak.SwaggerClient.csproj" />
     <ProjectReference Include="..\KeyCloak.BlazorApp\KeyCloak.BlazorApp.csproj" />

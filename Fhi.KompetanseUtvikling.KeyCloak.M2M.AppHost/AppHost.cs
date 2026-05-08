@@ -16,33 +16,33 @@ var keycloak = builder.AddContainer("keycloak", "quay.io/keycloak/keycloak", "la
 
 
 
-var resourceserverApi = builder.AddProject<Projects.Fhi_KompetanseUtvikling_KeyCloak_M2M_ResourceServer>("fhi-kompetanseutvikling-keycloak-m2m-resourceserver")
+var resourceserverApi = builder.AddProject<Projects.KeyCloak_M2M_ResourceServer>("Server-m2m-resourceserver")
      .WithEnvironment("OAUTH2SERVER_URL", keycloak.GetEndpoint("http"))
     .WaitFor(keycloak);
 
 Console.WriteLine("OAUTH2SERVER_URL:" + keycloak.GetEndpoint("http"));
 
 
-builder.AddProject<Projects.Fhi_KompetanseUtvikling_KeyCloak_M2M_CilentApp>("fhi-kompetanseutvikling-keycloak-m2m-cilentapp")
+builder.AddProject<Projects.KeyCloak_M2M_ClientApp>("Client-M2M")
      .WithEnvironment("RESOURCE_URL", resourceserverApi.GetEndpoint("https"))
      .WithEnvironment("OAUTH2SERVER_URL", keycloak.GetEndpoint("http"));
 
 
-var secureApi =builder.AddProject<Projects.KeyCloak_SecureApi>("KeyCloak-SecureApi")
+var secureApi =builder.AddProject<Projects.KeyCloak_SecureApi>("Server-SecureApi")
       .WithEnvironment("OAUTH2SERVER_URL", keycloak.GetEndpoint("http"));
 
 
-builder.AddProject<Projects.KeyCloak_SwaggerClient>("KeyCloak-SwaggerClient")
+builder.AddProject<Projects.KeyCloak_SwaggerClient>("Client-Swagger")
      .WithEnvironment("SECUREAPI_URL", secureApi.GetEndpoint("https"))
      .WithEnvironment("OAUTH2SERVER_URL", keycloak.GetEndpoint("http"));
 
 
 
-builder.AddProject<Projects.KeyCloak_OpenIdConnentClient>("keycloak-openidconnentclient")
+builder.AddProject<Projects.KeyCloak_OpenIdConnentClient>("Client-Openidconnent")
    .WithEnvironment("OAUTH2SERVER_URL", keycloak.GetEndpoint("http"));
 
 
-builder.AddProject<Projects.KeyCloak_BlazorApp>("keycloak-blazorapp")
+builder.AddProject<Projects.KeyCloak_BlazorApp>("Client-Blazorapp")
          .WithEnvironment("SECUREAPI_URL", secureApi.GetEndpoint("https"))
          .WithEnvironment("OAUTH2SERVER_URL", keycloak.GetEndpoint("http"));
 

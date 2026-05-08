@@ -1,4 +1,4 @@
-using Fhi.KompetanseUtvikling.KeyCloak.M2M.RefitClientLib;
+using ResourceServer.RefitClientLib;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);

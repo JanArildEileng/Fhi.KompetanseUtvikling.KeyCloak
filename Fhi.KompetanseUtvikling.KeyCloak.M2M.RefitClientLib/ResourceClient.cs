@@ -2,7 +2,7 @@
 using Refit;
 using System.Net.Http.Json;
 
-namespace Fhi.KompetanseUtvikling.KeyCloak.M2M.RefitClientLib
+namespace ResourceServer.RefitClientLib
 {
      public class ResourceClient
     {

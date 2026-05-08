@@ -1,6 +1,6 @@
 ﻿using Refit;
 
-namespace Fhi.KompetanseUtvikling.RefitSecureApiClientLib;
+namespace SecureApi.RefitClientLib;
 
 public interface ISecureApi
 {

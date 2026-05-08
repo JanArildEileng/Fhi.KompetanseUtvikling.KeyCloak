@@ -1,8 +1,8 @@
-using Fhi.KompetanseUtvikling.RefitSecureApiClientLib;
 using KeyCloak.SecureApi;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.JsonWebTokens;
+using SecureApi.RefitClientLib;
 using Serilog;
 
 namespace KeyCloak.SecureApi.Controllers;

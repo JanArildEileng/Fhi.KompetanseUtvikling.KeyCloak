@@ -1,6 +1,6 @@
 ﻿using Refit;
 
-namespace Fhi.KompetanseUtvikling.KeyCloak.M2M.RefitClientLib;
+namespace ResourceServer.RefitClientLib;
 
 public interface IResourceApi
 {

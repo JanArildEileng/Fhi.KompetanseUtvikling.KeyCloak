@@ -1,5 +1,6 @@
-using Fhi.KompetanseUtvikling.RefitSecureApiClientLib;
+
 using Microsoft.AspNetCore.Mvc;
+using SecureApi.RefitClientLib;
 
 namespace KeyCloak.SwaggerClient.Controllers;
 

@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace Fhi.KompetanseUtvikling.KeyCloak.M2M.RefitClientLib;
+namespace ResourceServer.RefitClientLib;
 
 public class WeatherForecast
 {

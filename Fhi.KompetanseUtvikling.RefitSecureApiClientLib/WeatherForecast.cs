@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace Fhi.KompetanseUtvikling.RefitSecureApiClientLib;
+namespace SecureApi.RefitClientLib;
 
 public class WeatherForecast
 {

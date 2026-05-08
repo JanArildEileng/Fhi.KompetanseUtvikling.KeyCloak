@@ -3,7 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Refit;
 
-namespace Fhi.KompetanseUtvikling.RefitSecureApiClientLib
+namespace SecureApi.RefitClientLib
 {
     public static class ServiceCollectionExtender
     {

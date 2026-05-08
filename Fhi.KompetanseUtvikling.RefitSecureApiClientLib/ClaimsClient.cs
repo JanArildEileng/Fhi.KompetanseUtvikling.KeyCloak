@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Refit;
 
-namespace Fhi.KompetanseUtvikling.RefitSecureApiClientLib
+namespace SecureApi.RefitClientLib
 {
     public class ClaimsClient
     {

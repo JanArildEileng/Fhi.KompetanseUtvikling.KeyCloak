@@ -7,8 +7,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Serilog;
 using static System.Runtime.InteropServices.JavaScript.JSType;
-using Fhi.KompetanseUtvikling.RefitSecureApiClientLib;
 using Fhi.KompetanseUtvikling.AuthLib;
+using SecureApi.RefitClientLib;
 
 var builder = WebApplication.CreateBuilder(args);
 
