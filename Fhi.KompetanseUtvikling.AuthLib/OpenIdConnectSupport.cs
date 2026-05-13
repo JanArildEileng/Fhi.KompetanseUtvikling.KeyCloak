@@ -1,8 +1,9 @@
-﻿using Microsoft.AspNetCore.Authentication.Cookies;
+﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Serilog;
 
@@ -37,9 +38,25 @@ namespace Fhi.KompetanseUtvikling.AuthLib
                 options.PushedAuthorizationBehavior =
                         PushedAuthorizationBehavior.Disable;
 
+
+
                 // Log token response
                 options.Events = new OpenIdConnectEvents
                 {
+
+                     OnRedirectToIdentityProviderForSignOut = async context =>
+                    {
+                        var idToken = await context.HttpContext.GetTokenAsync("id_token");
+
+                        if (!string.IsNullOrEmpty(idToken))
+                        {
+                            context.ProtocolMessage.IdTokenHint = idToken;
+                        }
+                    },
+
+
+
+
                     OnTokenResponseReceived = context =>
                     {
                         logger.Information("Token response received. Access token: {AccessToken}", context.TokenEndpointResponse.AccessToken);

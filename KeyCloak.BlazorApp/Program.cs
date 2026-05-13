@@ -2,11 +2,7 @@ using KeyCloak.BlazorApp.Components;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Serilog;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 using Fhi.KompetanseUtvikling.AuthLib;
 using SecureApi.RefitClientLib;
 
@@ -74,6 +70,8 @@ app.MapGet("/login", async (HttpContext httpContext) =>
 
 app.MapGet("/logout", async (HttpContext httpContext) =>
 {
+    var idToken = await httpContext.GetTokenAsync("id_token");
+
     await httpContext.SignOutAsync(
         CookieAuthenticationDefaults.AuthenticationScheme);
 
@@ -81,7 +79,10 @@ app.MapGet("/logout", async (HttpContext httpContext) =>
         OpenIdConnectDefaults.AuthenticationScheme,
         new AuthenticationProperties
         {
-            RedirectUri = "/"
+            RedirectUri = "/", Parameters =
+            {
+                { "id_token_hint", idToken }
+            }
         });
 });
 
